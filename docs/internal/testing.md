@@ -341,6 +341,16 @@ fakes, and the test runs itself in place of `ffmpeg` and `ffprobe`.
 crate replaced; after an intended change, record it with `--record` and list the
 changed lines in the pull request. `media_video_test` runs the real programs.
 
+`text_scenario_test` pins the launch of `gufo serve llm`
+(`src/serving/text/launch`): which options it refuses, in what order and words,
+and the log, error lines and exit status of each launch. A HIP build also loads
+fake models and runs TP=2 ranks as processes of their own, which covers
+drafters, request defaults, the port while a model loads and how each rank ends;
+a CPU build checks only the refusals.
+`tests/serving/text/text_scenarios.golden` was recorded from the C++ code the
+crate replaced; after an intended change, record it with `--record` in a HIP
+build and list the changed lines in the pull request.
+
 `speech_request_test` checks the Rust speech request decoder
 (`src/protocol/speech_request`) through its C++ caller in
 `src/serving/api/audio_tts_api.cpp`, through `POST /v1/audio/speech` and

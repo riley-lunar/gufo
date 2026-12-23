@@ -36,6 +36,7 @@ extern crate gufo_realtime_voice;
 extern crate gufo_safetensors;
 extern crate gufo_speech_request;
 extern crate gufo_speech_stream;
+extern crate gufo_text_launch;
 extern crate gufo_tokenizer_json;
 extern crate gufo_tp_wire;
 extern crate gufo_video_jobs;
