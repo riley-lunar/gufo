@@ -496,6 +496,7 @@ dependencies = [
  "http-body-util",
  "hyper",
  "hyper-util",
+ "memchr",
  "socket2",
  "tokio",
 ]
